@@ -1,12 +1,12 @@
 import { createDrawSVG, normalize, defaults, ranges } from './loader.js';
 
-import { flightRanges, readFlight, spin, finishFlight, resetFlight } from './orbit.js';
+import { flightRanges, readFlight, spin, finishFlight, resetFlight } from './orbit.js?v=e9cfdf7da6';
 
 const get = id => document.getElementById(id);
 const names = {
   duration: ['Длительность цикла', 'с'], size: ['Размер', 'px'],
   travel: ['Длительность влёта', 'мс'], curve: ['Изгиб траектории', '%'],
-  period: ['Оборот Lolzteam', 'с'], stroke: ['Толщина контура', 'ед.'], fill: ['Интенсивность заливки', '%'],
+  period: ['Оборот внутреннего кольца', 'с'], stroke: ['Толщина контура', 'ед.'], fill: ['Интенсивность заливки', '%'],
 };
 const format = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
 const urlParams = () => Object.fromEntries(new URL(location.href).searchParams);
