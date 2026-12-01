@@ -5,3 +5,57 @@ input[type=range]{width:100%;margin:4px 0 0;accent-color:var(--lime);height:22px
 button{appearance:none;cursor:pointer;color:inherit;background:#303632;border:0;border-radius:10px;font:inherit;font-weight:550;padding:10px 14px;transition:background .16s ease-out,transform .16s ease-out}button:hover{background:#3a423d}button:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}.primary{background:var(--lime);color:#112218}.primary:hover{background:#abf2c2}.quiet{background:transparent;color:#adb8b0;font-size:13px;padding:6px}.playback{position:absolute;bottom:18px;gap:6px}.playback button{font-size:13px;padding:7px 12px}.playback[hidden]{display:none}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:4px}#status:empty{display:none}#status{display:block;margin-top:10px;font-size:13px;color:var(--lime)}
 @media(max-width:720px){main{padding:26px 16px}.studio{grid-template-columns:1fr}.stage{min-height:270px}.settings{padding:22px}header{margin-bottom:18px}h1{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.provider-orbits {
+  position:absolute; width:var(--diameter); aspect-ratio:1;
+  pointer-events:none; display:grid; place-items:center;
+}
+.provider-ring {
+  grid-area:1/1; position:relative; aspect-ratio:1;
+  border-radius:50%; box-shadow:inset 0 0 0 1px rgb(255 255 255 / .055);
+}
+.ring-0 { width:65%; --period:65s; --turn:1turn }
+.ring-1 { width:96%; --period:100s; --turn:-1turn; box-shadow:inset 0 0 0 1px rgb(255 255 255 / .04) }
+.revolution,.spoke { position:absolute; inset:0; border-radius:inherit }
+.spoke { transform:rotate(var(--angle)) }
+.satellite {
+  position:absolute; top:50%; right:0; width:var(--badge); height:var(--badge);
+  transform:translate(50%,-50%) rotate(calc(0deg - var(--angle)));
+}
+.upright,.provider { width:100%; height:100%; display:grid; place-items:center }
+.provider { border-radius:50%; background:#202225; color:#c4c9cc; box-shadow:inset 0 0 0 1px rgb(255 255 255 / .055) }
+.provider svg { width:52%; height:52% }
+.provider-lolzteam { color:#fff; background:#259762; box-shadow:inset 0 0 0 1px #ffffff18 }
+.provider-google { color:#e3e5e7 }
+.provider-telegram { color:white; background:linear-gradient(#2aabee,#229ed9) }
+.provider-discord { color:white; background:#5865f2 }
+.provider-email { color:#d6d6d6 }
+.revolution { animation:provider-turn var(--period) linear infinite }
+.upright { animation:provider-turn var(--period) linear infinite reverse }
+@keyframes provider-turn { from { transform:rotate(0turn) } to { transform:rotate(var(--turn)) } }
+.stage {min-width:0;min-height:490px;overflow:hidden;container-type:inline-size}
+.scene {position:absolute;inset:0 0 44px;display:grid;place-items:center;--diameter:min(84cqw,420px);--badge:clamp(25px,6cqw,36px)}
+.center {position:relative;display:grid;place-items:center;pointer-events:none}
+#preview {line-height:0}
+.caption {position:absolute;top:calc(100% + 12px);white-space:nowrap;font-weight:600;letter-spacing:-.025em;font-size:clamp(12px,2.6cqw,16px)}
+.playback {z-index:2}
+.accent,.primary {color:#112218;background:var(--lime)}
+.modes {display:grid;grid-template-columns:1fr 1fr;background:#191c1a;border-radius:12px;padding:3px;margin:0 0 24px}
+.modes button {background:transparent;font-size:13px;padding:8px 4px;color:#abb3ae}
+.modes button[aria-pressed=true] {background:#363d37;color:#f4f6f5}
+details summary {cursor:pointer;font-weight:600;padding-block:8px}
+details[open] summary {margin-bottom:12px}
+#open-demo {text-align:center;text-decoration:none;padding:10px;border-radius:10px;font-weight:600}
+#open-demo:focus-visible,summary:focus-visible {outline:2px solid var(--lime);outline-offset:3px}
+[data-mode=draw] :is(.provider-orbits,.caption,#try-flight,#orbit-controls,#open-demo){display:none}
+body.fullscreen {background:#141517}
+.fullscreen main {padding:0;max-width:none}
+.fullscreen :is(header,.settings,.playback) {display:none}
+.fullscreen .studio {display:block}
+.fullscreen .stage {height:100svh;min-height:0;background:none;box-shadow:none;border-radius:0}
+.fullscreen .scene {inset:0;--diameter:min(84vw,72svh,550px);--badge:clamp(28px,5vmin,39px)}
+.provider-flight {position:absolute;z-index:1;pointer-events:none}
+@keyframes scene-in {from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.fullscreen .scene {animation:scene-in .25s ease-out}}
+@media(prefers-reduced-motion:reduce){.revolution,.upright{animation:none}}
+@media(max-width:720px){.stage{min-height:clamp(310px,94vw,440px)}.scene{--diameter:min(76cqw,340px)}}
